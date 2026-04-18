@@ -1,0 +1,41 @@
+---
+interface Props {
+  titulo: string;
+}
+const { titulo } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <style is:global>@import '../styles/global.css';</style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+    <title>{titulo}</title>
+  </head>
+  <body class="bg-slate-950 text-white font-inter antialiased">
+    
+    <!-- Navbar moderna -->
+    <nav class="fixed top-0 w-full z-50 backdrop-blur-md bg-slate-950/70 border-b border-white/5">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="#" class="font-poppins font-extrabold text-2xl tracking-tight">NEXUS<span class="text-cyan-400">FIT</span></a>
+        <div class="hidden md:flex gap-8 text-sm font-semibold text-slate-300">
+          <a href="#inicio" class="hover:text-cyan-400 transition-colors">Inicio</a>
+          <a href="#espacios" class="hover:text-cyan-400 transition-colors">Espacios</a>
+          <a href="#clases" class="hover:text-cyan-400 transition-colors">Clases</a>
+        </div>
+        <a href="#planes" class="bg-cyan-500 text-slate-950 px-5 py-2 rounded-full text-sm font-bold hover:bg-cyan-400 transition-all hover:scale-105">
+          Únete
+        </a>
+      </div>
+    </nav>
+
+    <main class="pt-20">
+      <slot />
+    </main>
+
+  </body>
+</html>

@@ -1,0 +1,37 @@
+---
+// src/components/BentoGrid.astro
+const espacios = [
+  { 
+    titulo: "Zona de Fuerza", 
+    desc: "Máquinas de última tecnología.", 
+    img: "https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=800&h=600&fit=crop&q=80", 
+    class: "md:col-span-2 md:row-span-2"
+  },
+  { titulo: "Salón de Boxeo", desc: "Libera el estrés.", img: "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=600&h=400&fit=crop&q=80", class: "md:col-span-1 md:row-span-1" },
+  { titulo: "Spa & Recuperación", desc: "Relaja tu músculo.", img: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&h=400&fit=crop&q=80", class: "md:col-span-1 md:row-span-1" },
+  { titulo: "Clases Grupales", desc: "Energía colectiva.", img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&h=400&fit=crop&q=80", class: "md:col-span-2 md:row-span-1" },
+];
+---
+
+<section id="espacios" class="max-w-7xl mx-auto px-6 py-20">
+  <div class="text-center mb-16">
+    <h2 class="font-poppins font-extrabold text-4xl md:text-5xl tracking-tight mb-4">Diseñado para ti</h2>
+    <p class="text-slate-400 max-w-xl mx-auto">Cada rincón de NEXUSFIT está pensado para ofrecerte una experiencia de entrenamiento única y sin interrupciones.</p>
+  </div>
+
+  <!-- Bento Grid Layout -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-4 md:h-[700px]">
+    {espacios.map((espacio) => (
+      <div class={`group relative ${espacio.class} rounded-3xl overflow-hidden cursor-pointer`}>
+        <img src={espacio.img} alt={espacio.titulo} class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        
+        <!-- Efecto cristal -->
+        <div class="absolute bottom-0 left-0 right-0 p-6 backdrop-blur-sm bg-white/5 border-t border-white/10">
+          <h3 class="font-poppins font-bold text-xl mb-1">{espacio.titulo}</h3>
+          <p class="text-slate-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">{espacio.desc}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

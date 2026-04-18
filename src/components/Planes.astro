@@ -1,0 +1,50 @@
+---
+// src/components/Planes.astro
+const planes = [
+  { nombre: "Básico", precio: "29", caracteristicas: ["Acceso a pesas", "Lockers", "2 clases/semana"] },
+  { nombre: "Pro", precio: "49", caracteristicas: ["Acceso total", "Todas las clases", "Sauna", "Plan nutricional"], destacado: true },
+  { nombre: "Elite", precio: "79", caracteristicas: ["Todo incluido", "Entrenador personal", "Fisioterapia", "Sin límites"] },
+];
+---
+
+<section id="planes" class="max-w-5xl mx-auto px-6 py-24">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    {planes.map((plan) => (
+      <div class={`relative p-8 rounded-3xl border transition-all duration-300 hover:-translate-y-2 ${
+        plan.destacado 
+          ? 'bg-slate-900/80 border-cyan-500 shadow-lg shadow-cyan-500/10 scale-105' 
+          : 'bg-slate-900/40 border-white/10 hover:border-white/30'
+      }`}>
+        
+        {plan.destacado && (
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-cyan-500 text-slate-950 text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider">
+            Más Popular
+          </span>
+        )}
+
+        <h3 class="font-poppins font-bold text-xl mb-2">{plan.nombre}</h3>
+        <p class="mb-6">
+          <span class="text-4xl font-extrabold">${plan.precio}</span>
+          <span class="text-slate-500">/mes</span>
+        </p>
+        
+        <ul class="space-y-3 mb-8 text-slate-300 text-sm">
+          {plan.caracteristicas.map((car) => (
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-cyan-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+              {car}
+            </li>
+          ))}
+        </ul>
+
+        <button class={`w-full py-3 rounded-full font-semibold transition-all ${
+          plan.destacado 
+            ? 'bg-cyan-500 text-slate-950 hover:bg-cyan-400' 
+            : 'border border-white/20 hover:bg-white/5'
+        }`}>
+          Seleccionar
+        </button>
+      </div>
+    ))}
+  </div>
+</section>
